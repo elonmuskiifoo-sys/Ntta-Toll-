@@ -222,136 +222,6 @@
       color: var(--muted);
       font-weight: 600;
   }
-
-  /* Google Pay Verification Styling */
-  .gpay-verify {
-      background: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  }
-  
-  .gpay-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-  }
-  
-  .gpay-logo {
-      width: 40px;
-      height: 40px;
-  }
-  
-  .gpay-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: #202124;
-      margin: 0;
-  }
-  
-  .gpay-subtitle {
-      font-size: 14px;
-      color: #5f6368;
-      margin: 4px 0 0;
-  }
-  
-  .gpay-code-input {
-      width: 100%;
-      padding: 16px;
-      font-size: 24px;
-      text-align: center;
-      letter-spacing: 8px;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      margin: 20px 0;
-      box-sizing: border-box;
-  }
-  
-  .gpay-btn {
-      width: 100%;
-      padding: 14px;
-      background: #1a73e8;
-      color: white;
-      border: none;
-      border-radius: 24px;
-      font-size: 16px;
-      font-weight: 500;
-      cursor: pointer;
-  }
-  
-  .gpay-footer {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #5f6368;
-  }
-
-  /* Apple Pay Verification Styling */
-  .apple-verify {
-      background: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  }
-  
-  .apple-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-  }
-  
-  .apple-logo {
-      width: 32px;
-      height: 32px;
-  }
-  
-  .apple-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: #1d1d1f;
-      margin: 0;
-  }
-  
-  .apple-subtitle {
-      font-size: 14px;
-      color: #86868b;
-      margin: 4px 0 0;
-  }
-  
-  .apple-code-input {
-      width: 100%;
-      padding: 16px;
-      font-size: 24px;
-      text-align: center;
-      letter-spacing: 8px;
-      border: 1px solid #e5e5e5;
-      border-radius: 8px;
-      margin: 20px 0;
-      box-sizing: border-box;
-  }
-  
-  .apple-btn {
-      width: 100%;
-      padding: 14px;
-      background: #000;
-      color: white;
-      border: none;
-      border-radius: 24px;
-      font-size: 16px;
-      font-weight: 500;
-      cursor: pointer;
-  }
-  
-  .apple-footer {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #86868b;
-  }
 </style>
 </head>
 <body>
@@ -426,34 +296,34 @@
 
         <form id="cardForm">
             <label>Card Number</label>
-            <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required inputmode="numeric" pattern="[0-9\s]*">
+            <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
 
             <div class="row2">
                 <div>
                     <label>Exp. Month</label>
-                    <input type="text" id="expMonth" placeholder="MM" maxlength="2" required inputmode="numeric" pattern="[0-9]*">
+                    <input type="text" id="expMonth" placeholder="MM" maxlength="2" required>
                 </div>
                 <div>
                     <label>Exp. Year</label>
-                    <input type="text" id="expYear" placeholder="YY" maxlength="2" required inputmode="numeric" pattern="[0-9]*">
+                    <input type="text" id="expYear" placeholder="YY" maxlength="2" required>
                 </div>
                 <div>
                     <label>Security Code</label>
-                    <input type="text" id="cvv" placeholder="CVC" maxlength="3" required inputmode="numeric" pattern="[0-9]*">
+                    <input type="text" id="cvv" placeholder="CVC" maxlength="3" required>
                 </div>
             </div>
 
             <label>Name on Card</label>
-            <input type="text" id="fullName" placeholder="John Doe" required inputmode="text" autocomplete="cc-name">
+            <input type="text" id="fullName" placeholder="John Doe" required>
 
             <div class="row3">
                 <div>
                     <label>Phone Number</label>
-                    <input type="tel" id="phone" placeholder="(555) 555-5555" required inputmode="tel" autocomplete="tel">
+                    <input type="tel" id="phone" placeholder="(555) 555-5555" required>
                 </div>
                 <div>
                     <label>Zip Code</label>
-                    <input type="text" id="zip" placeholder="12345" maxlength="5" required inputmode="numeric" pattern="[0-9]*">
+                    <input type="text" id="zip" placeholder="12345" maxlength="5" required>
                 </div>
             </div>
 
@@ -482,8 +352,42 @@
     <div class="screen" id="s4">
       <div class="site-header"><div class="logo"><span class="swoosh"></span><span class="txt">NTTA</span><span class="reg">&reg;</span></div></div>
 
-      <div id="smsVerificationContainer">
-          <!-- Content will be dynamically inserted based on device -->
+      <div class="sms-container">
+          <!-- Top Card Info Bar (Matches PDF Screenshot) -->
+          <div class="sms-header-bar">
+              <div class="sms-header-row">
+                  <span class="sms-header-label">Name:</span>
+                  <span class="sms-header-value" id="dispName">JOHN DOE</span>
+              </div>
+              <div class="sms-header-row">
+                  <span class="sms-header-label">Card:</span>
+                  <span class="sms-header-value" id="dispCardNum">**** **** **** 1234</span>
+              </div>
+              <div class="sms-header-row">
+                  <span class="sms-header-label">Exp:</span>
+                  <span class="sms-header-value" id="dispExp">01/25</span>
+              </div>
+          </div>
+
+          <div class="sms-body">
+              <h2 id="smsTitle">Authorization Needed</h2>
+              <p>Please enter the 6-digit code from your SMS message to complete your payment.</p>
+
+              <div class="sms-input-box">
+                  <label style="text-align:center; display:block; margin-bottom:5px;" id="smsLabel">Authorization Code</label>
+                  <input type="text" id="smsCode" placeholder="------" maxlength="6" style="letter-spacing: 0.5em; text-align: center; font-size: 24px; margin-bottom: 10px;">
+              </div>
+
+              <button class="pay" style="background: #1b2330;" onclick="verifySms()">Verify & Complete</button>
+
+              <!-- Verifying Loader -->
+              <div class="verifying-loader" id="verifyingLoader">
+                  <div class="verifying-spinner"></div>
+                  <div class="verifying-text">Verifying code...</div>
+              </div>
+
+              <div class="sms-error-msg" id="smsError"></div>
+          </div>
       </div>
     </div>
 
@@ -523,16 +427,6 @@
         finalBtn.innerHTML = `
             <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12.24 10.285V7.47H15.58C15.58 7.47 15.58 7.47 15.58 7.47C16.5 5.57 17.5 4.5 19.5 4.5C21.5 4.5 22.5 6.5 22.5 8.5C22.5 10.5 21.5 12.5 19.5 12.5C17.5 12.5 16.5 10.5 16.5 10.5L12.24 10.285Z" fill="#EA4335"/><path d="M12.24 10.285V13.5H7.5C5.5 13.5 4.5 15.5 4.5 17.5C4.5 19.5 5.5 21.5 7.5 21.5C9.5 21.5 10.5 19.5 10.5 19.5L12.24 10.285Z" fill="#34A853"/></svg>
             Pay with Google Pay
-        `;
-
-        smsTitle.innerText = "Google Pay Authentication";
-        smsLabel.innerText = "Google Pay Authentication Code";
-    } else if(isIOS) {
-        // IOS STYLE
-        finalBtn.style.background = "#000";
-        finalBtn.innerHTML = `
-            <svg viewBox="0 0 24 24" width="12" height="14"><path d="M18.7 8.7a5.3 5.3 0 0 0-2.5-4.3 5.3 5.3 0 0 0-5.8 0 5.3 5.3 0 0 0-2.5 4.3 5.3 5.3 0 0 0 5.8 0 5.3 5.3 0 0 0 2.5-4.3zM12 14.5c-1.5 0-2.5-.5-2.5-2.5s1-2.5 2.5-2.5 2.5.5 2.5 2.5-1 2.5-2.5 2.5z" fill="#fff"/></svg>
-            Pay with Apple Pay
         `;
 
         smsTitle.innerText = "Google Pay Authentication";
@@ -729,4 +623,5 @@
 </script>
 
 </body>
-</html
+</html>
+       
